@@ -22,8 +22,11 @@ label{
 }
 
 .resumo p{
-    margin-bottom: 10px;
+    margin-bottom:10px;
+    padding:8px 0;
+    border-bottom:1px dashed var(--borda);
 }
+
 
 hr{
     margin: 15px 0;
@@ -44,6 +47,9 @@ select{
     border: 1px solid var(--borda);
     border-radius: 10px;
     margin-bottom: 10px;
+
+    background:#fff;
+    color:var(--texto);
 }
 
 .section-title{
@@ -57,11 +63,17 @@ select{
     margin-top: 15px;
 }
 
+.acoes-compra{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    margin-top:25px;
+    flex-wrap:wrap;
+}
 
-.resumo h3{
-    color: var(--turquesa-escuro);
-    font-size: 1.4rem;
-    margin-top: 15px;
+.acoes-compra .button,
+.acoes-compra button{
+    min-width:220px;
 }
 
 

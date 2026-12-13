@@ -26,8 +26,6 @@
         </div>
 
         <ul class="nav-links">
-            <li><a href="perfil.html">Perfil</a></li>
-            <li><a href="historico.html">Histórico</a></li>
             <li><a href="finalizar-compra.html">Compras</a></li>
             <li><a href="dashboard.html">Dashboard</a></li>
         </ul>
@@ -48,46 +46,103 @@
         <div class="compra-card">
     
 
-        <label>Nome Completo</label>
-        <input type="text">
+       <label>Nome Completo</label>
+<input
+    type="text"
+    id="nome"
+    required>
 
-        <label>Endereço de Entrega</label>
-        <input type="text">
+<label>Endereço de Entrega</label>
+<input
+    type="text"
+    id="endereco"
+    required>
 
-        <label>Forma de Pagamento</label>
-        <select>
-            <option>Pix</option>
-            <option>Cartão de Crédito</option>
-            <option>Cartão de Débito</option>
-            <option>Boleto</option>
-            <option>Dinheiro (Espécie)</option>
-            <option>Vale Alimentação</option>
-            <option>Vale Refeição</option>
-        </select>
+<label>Forma de Pagamento</label>
 
-       <div class="resumo">
+<select id="pagamento" required>
+
+    <option value="">
+        Selecione uma opção
+    </option>
+
+    <option value="Pix">
+        Pix
+    </option>
+
+    <option value="Cartão de Crédito">
+        Cartão de Crédito
+    </option>
+
+    <option value="Cartão de Débito">
+        Cartão de Débito
+    </option>
+
+    <option value="Boleto">
+        Boleto
+    </option>
+
+    <option value="Dinheiro">
+        Dinheiro (Espécie)
+    </option>
+
+    <option value="Vale Alimentação">
+        Vale Alimentação
+    </option>
+
+    <option value="Vale Refeição">
+        Vale Refeição
+    </option>
+
+</select>
+
+<div class="resumo">
 
     <h2 class="section-title">
         Resumo do Pedido
     </h2>
 
-    <p>Arroz 5kg - R$ 25,00</p>
-    <p>Feijão 1kg - R$ 10,00</p>
-    <p>Coca-Cola 2L - R$ 12,00</p>
+    <div id="resumo-pedido">
+
+    </div>
 
     <hr>
 
-    <h3>Total: R$ 47,00</h3>
+    <h3>
+        Total:
+        <span id="total-final">
+            R$ 0,00
+        </span>
+    </h3>
 
 </div>
 
-     <button class="button button-primary">
-    Finalizar Pedido
-</button>
+<div class="acoes-compra">
+
+    <a
+    href="../carrinho.html"
+    class="button button-secondary">
+
+        ← Voltar ao Carrinho
+
+    </a>
+
+    <button
+        id="confirmar-pedido"
+        class="button button-primary">
+
+        ✅ Confirmar Pedido
+
+    </button>
+
+</div>
+
 
 </div> <!-- fecha compra-card -->
 
 </div> <!-- fecha container -->
+
+<script src="finalizar-compras.js"></script>
 
 </body>
 </html>

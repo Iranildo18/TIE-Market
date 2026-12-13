@@ -259,10 +259,12 @@ footer a {
     }
 }
 
-.logo-area{
-    display:flex;
-    align-items:center;
-    gap:25px;
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-left: -70px;
+    flex-shrink: 0;
 }
 
 .logo{
@@ -276,11 +278,12 @@ footer a {
     flex-direction:column;
 }
 
-.logo-texto h1{
-    margin:0;
-    color:var(--azul-marinho);
-    font-size:2.3rem;
-    font-weight:800;
+.logo-texto h1 {
+    margin: 0;
+    color: var(--azul-marinho);
+    font-size: 2.3rem;
+    font-weight: 800;
+    white-space: nowrap;
 }
 
 .slogan{
