@@ -102,36 +102,10 @@
         </div>
 
     </div>
-
+<p id="mensagem"></p>
 </section>
-<script>
 
-function editarPerfil() {
+<script src="../js/perfil.js"></script>
 
-    const campos = document.querySelectorAll(".info input");
-
-    campos.forEach(campo => {
-
-        if (campo.id !== "cpf") {
-            campo.removeAttribute("readonly");
-        }
-
-    });
-
-}
-
-function salvarPerfil() {
-
-    alert("Perfil atualizado com sucesso!");
-
-    const campos = document.querySelectorAll(".info input");
-
-    campos.forEach(campo => {
-        campo.setAttribute("readonly", true);
-    });
-
-}
-
-</script>
 </body>
 </html>
