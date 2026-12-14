@@ -1,58 +1,89 @@
+function mostrarToast(mensagem) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = mensagem;
+    toast.classList.add("mostrar");
+
+    setTimeout(() => {
+        toast.classList.remove("mostrar");
+    }, 3000);
+}
+
+function obterUsuarios() {
+    try {
+        const usuarios = JSON.parse(localStorage.getItem("usuarios") || "[]");
+
+        if (Array.isArray(usuarios)) {
+            return usuarios;
+        }
+    } catch {
+        // Se os dados estiverem inválidos, inicia uma lista vazia.
+    }
+
+    // Migra a conta salva pelo cadastro antigo, atribuindo perfil de cliente.
+    try {
+        const usuarioAntigo = JSON.parse(localStorage.getItem("usuario"));
+
+        if (usuarioAntigo) {
+            const usuarios = [{ ...usuarioAntigo, tipo: "cliente" }];
+            localStorage.setItem("usuarios", JSON.stringify(usuarios));
+            localStorage.removeItem("usuario");
+            return usuarios;
+        }
+    } catch {
+        // Ignora dados antigos inválidos.
+    }
+
+    return [];
+}
 
 const formulario = document.getElementById("formCadastro");
 
-formulario.addEventListener("submit", function(event) {
-
+formulario.addEventListener("submit", event => {
     event.preventDefault();
 
     const nome = document.getElementById("nome").value.trim();
-    const email = document.getElementById("email").value.trim();
+    const email = document.getElementById("email").value.trim().toLowerCase();
     const telefone = document.getElementById("telefone").value.trim();
     const senha = document.getElementById("senha").value;
     const confirmarSenha = document.getElementById("confirmarSenha").value;
 
-    // Verifica se os campos foram preenchidos
-    if (
-        nome === "" || email === "" || telefone === "" ||
-        senha === "" || confirmarSenha === ""
-    ) {
-        mostrarToast("⚠️ Preencha todos os campos!");
+    if (!nome || !email || !telefone || !senha || !confirmarSenha) {
+        mostrarToast("Preencha todos os campos.");
         return;
     }
 
-    // Verifica o tamanho da senha
     if (senha.length < 6) {
-        mostrarToast("⚠️ A senha deve ter pelo menos 6 caracteres!");
+        mostrarToast("A senha deve ter pelo menos 6 caracteres.");
         return;
     }
 
-    // Confere se as senhas são iguais
     if (senha !== confirmarSenha) {
-        mostrarToast("⚠️ As senhas não são iguais!");
+        mostrarToast("As senhas não são iguais.");
         return;
     }
 
-    // Salva os dados do cadastro
-    const usuario = {
-        nome: nome,
-        email: email,
-        telefone: telefone,
-        senha: senha
-    };
+    const usuarios = obterUsuarios();
 
-    localStorage.setItem("usuario", JSON.stringify(usuario));
+    if (usuarios.some(usuario => usuario.email === email)) {
+        mostrarToast("Já existe uma conta cadastrada com esse e-mail.");
+        return;
+    }
 
-    const toast = document.getElementById("toast");
+    usuarios.push({
+        nome,
+        email,
+        telefone,
+        senha,
+        tipo: "cliente"
+    });
 
-    toast.textContent =
-        "✅ Cadastro realizado com sucesso! Redirecionando para o login...";
+    localStorage.setItem("usuarios", JSON.stringify(usuarios));
 
-    toast.classList.add("mostrar");
-
+    mostrarToast("Cadastro realizado! Redirecionando para o login...");
     formulario.reset();
 
     setTimeout(() => {
         window.location.href = "login.html";
-    }, 2000);
-
+    }, 1800);
 });

@@ -9,49 +9,75 @@ function mostrarToast(mensagem) {
     }, 3000);
 }
 
+function obterUsuarios() {
+    try {
+        const usuarios = JSON.parse(localStorage.getItem("usuarios") || "[]");
+
+        if (Array.isArray(usuarios)) {
+            return usuarios;
+        }
+    } catch {
+        // Se os dados estiverem inválidos, inicia uma lista vazia.
+    }
+
+    // Migra a conta salva pelo cadastro antigo como cliente.
+    try {
+        const usuarioAntigo = JSON.parse(localStorage.getItem("usuario"));
+
+        if (usuarioAntigo) {
+            const usuarios = [{ ...usuarioAntigo, tipo: "cliente" }];
+            localStorage.setItem("usuarios", JSON.stringify(usuarios));
+            localStorage.removeItem("usuario");
+            return usuarios;
+        }
+    } catch {
+        // Ignora dados antigos inválidos.
+    }
+
+    return [];
+}
+
 const formulario = document.getElementById("formLogin");
 
-formulario.addEventListener("submit", function(event) {
-
+formulario.addEventListener("submit", event => {
     event.preventDefault();
 
-    const email = document.getElementById("email").value;
+    const email = document.getElementById("email").value.trim().toLowerCase();
     const senha = document.getElementById("senha").value;
 
-    // Verifica se os campos foram preenchidos
-    if (email === "" || senha === "") {
-        mostrarToast(" Preencha todos os campos!");
-return;
-    }
-
-    // Verifica o tamanho da senha
-    if (senha.length < 6) {
-        mostrarToast(" A senha deve ter pelo menos 6 caracteres!");
+    if (!email || !senha) {
+        mostrarToast("Preencha todos os campos.");
         return;
     }
 
-    // Busca o cadastro salvo
-    const usuarioSalvo = JSON.parse(
-        localStorage.getItem("usuario")
+    if (senha.length < 6) {
+        mostrarToast("A senha deve ter pelo menos 6 caracteres.");
+        return;
+    }
+
+    const usuario = obterUsuarios().find(
+        conta => conta.email === email && conta.senha === senha
     );
 
-    if (usuarioSalvo === null) {
-        mostrarToast("Você ainda não possui cadastro!");
+    if (!usuario) {
+        mostrarToast("E-mail ou senha incorretos.");
         return;
     }
 
-    // Confere os dados do usuário
-    if (
-        email === usuarioSalvo.email &&
-        senha === usuarioSalvo.senha
-    ) {
-        mostrarToast("Login realizado com sucesso!");
+    // Guarda somente os dados necessários para identificar a sessão.
+    sessionStorage.setItem("usuarioLogado", JSON.stringify({
+        nome: usuario.nome,
+        email: usuario.email,
+        tipo: usuario.tipo || "cliente"
+    }));
 
-setTimeout(() => {
-    window.location.href = "produtos.html";
-}, 2000);
-    } else {
-        mostrarToast("E-mail ou senha incorretos!");
-    }
+    mostrarToast("Login realizado com sucesso!");
 
+    setTimeout(() => {
+        if (usuario.tipo === "admin") {
+            window.location.href = "pages/dashboard.html";
+        } else {
+            window.location.href = "produtos.html";
+        }
+    }, 1000);
 });

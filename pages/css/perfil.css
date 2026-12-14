@@ -48,3 +48,28 @@
     margin-bottom: 5px;
     color: #0b2c6f;
 }
+
+.mensagem-perfil {
+    display: none;
+    margin-top: 18px;
+    padding: 13px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.mensagem-perfil.visivel {
+    display: block;
+}
+
+.mensagem-perfil--info {
+    color: var(--azul-marinho);
+    background: #eaf8ff;
+    border-color: #b9e6f2;
+}
+
+.mensagem-perfil--sucesso {
+    color: #176b3a;
+    background: #eaf8ef;
+    border-color: #a9d9b7;
+}

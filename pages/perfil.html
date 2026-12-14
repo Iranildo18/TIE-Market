@@ -7,105 +7,129 @@
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="css/perfil.css">
-    
 </head>
 
 <body>
+    <header>
+        <div class="container navbar">
+            <div class="logo-area">
+                <img
+                    src="../img/tie-market-logo-com-slogan.png"
+                    alt="Logo TIE Market"
+                    class="logo"
+                >
 
-<header>
-    <div class="container navbar">
-
-        <div class="logo-area">
-
-<img src="../img/logo.jpeg" alt="Logo TIE Market" class="logo">
-
-            <div class="logo-texto">
-                <h1>TIE Market</h1>
-                <p class="slogan">
-                    Conectando você ao que há de melhor.
-                </p>
+                <div class="logo-texto">
+                    <h1>TIE Market</h1>
+                    <p class="slogan">
+                        Conectando você ao que há de melhor.
+                    </p>
+                </div>
             </div>
 
+            <ul class="nav-links">
+                <li><a href="../produtos.html">Produtos</a></li>
+                <li><a href="../categorias.html">Categorias</a></li>
+                <li><a href="../promocoes.html">Promoções</a></li>
+                <li><a href="../carrinho.html">Carrinho</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="historico.html">Histórico</a></li>
+                <li><a href="../index.html">Sair</a></li>
+            </ul>
         </div>
+    </header>
 
-<ul class="nav-links">
-    <li><a href="../produtos.html">Produtos</a></li>
-    <li><a href="../categorias.html">Categorias</a></li>
-    <li><a href="../promocoes.html">Promoções</a></li>
-    <li><a href="../carrinho.html">Carrinho</a></li>
-    <li><a href="perfil.html">Perfil</a></li>
-    <li><a href="historico.html">Histórico</a></li>
-    <li><a href="../index.html">Sair</a></li>
-</ul>
-
-
-    </div>
-</header>
-
-<section class="hero">
-
-    <div class="container">
-
-        <h1>Meu Perfil</h1>
-
-        <p>
-            Visualize e gerencie suas informações pessoais.
-        </p>
-
-    </div>
-
-</section>
-
-<section class="section">
-
-    <div class="container">
-
-        <div class="perfil">
-
-            <h2 class="section-title">Meu Perfil</h2>
-
-            <div class="info">
-
-    <label><strong>Nome:</strong></label>
-    <input type="text" id="nome" value="João Silva" readonly>
-
-    <label><strong>CPF:</strong></label>
-    <input type="text" id="cpf" value="123.456.789-00" readonly>
-
-    <label><strong>Email:</strong></label>
-    <input type="email" id="email" value="joao@email.com" readonly>
-
-    <label><strong>Contato:</strong></label>
-    <input type="text" id="contato" value="(88) 99999-9999" readonly>
-
-    <label><strong>Data de Nascimento:</strong></label>
-    <input type="text" id="nascimento" value="15/08/2000" readonly>
-
-    <label><strong>Endereço:</strong></label>
-    <input type="text" id="endereco" value="Rua das Flores, 123" readonly>
-
-</div>
-
-            <div class="botoes">
-   <button class="button button-primary"
-        onclick="editarPerfil()">
-    Editar Perfil
-</button>
-
-<button class="button button-secondary"
-        onclick="salvarPerfil()">
-    Salvar
-</button>
-    
-</div>
-
+    <section class="hero">
+        <div class="container">
+            <h1>Meu Perfil</h1>
+            <p>Visualize e gerencie suas informações pessoais.</p>
         </div>
+    </section>
 
-    </div>
-<p id="mensagem"></p>
-</section>
+    <section class="section">
+        <div class="container">
+            <div class="perfil">
+                <h2 class="section-title">Meu Perfil</h2>
 
-<script src="../js/perfil.js"></script>
+                <div class="info">
+                    <label for="nome"><strong>Nome:</strong></label>
+                    <input
+                        type="text"
+                        id="nome"
+                        value="João Silva"
+                        readonly
+                    >
 
+                    <label for="cpf"><strong>CPF:</strong></label>
+                    <input
+                        type="text"
+                        id="cpf"
+                        value="123.456.789-00"
+                        readonly
+                    >
+
+                    <label for="email"><strong>Email:</strong></label>
+                    <input
+                        type="email"
+                        id="email"
+                        value="joao@email.com"
+                        readonly
+                    >
+
+                    <label for="contato"><strong>Contato:</strong></label>
+                    <input
+                        type="text"
+                        id="contato"
+                        value="(88) 99999-9999"
+                        readonly
+                    >
+
+                    <label for="nascimento">
+                        <strong>Data de Nascimento:</strong>
+                    </label>
+                    <input
+                        type="text"
+                        id="nascimento"
+                        value="15/08/2000"
+                        readonly
+                    >
+
+                    <label for="endereco"><strong>Endereço:</strong></label>
+                    <input
+                        type="text"
+                        id="endereco"
+                        value="Rua das Flores, 123"
+                        readonly
+                    >
+                </div>
+
+                <div class="botoes">
+                    <button
+                        type="button"
+                        class="button button-primary"
+                        onclick="editarPerfil()"
+                    >
+                        Editar Perfil
+                    </button>
+
+                    <button
+                        type="button"
+                        class="button button-secondary"
+                        onclick="salvarPerfil()"
+                    >
+                        Salvar
+                    </button>
+                </div>
+
+                <p
+                    id="mensagem"
+                    class="mensagem-perfil"
+                    aria-live="polite"
+                ></p>
+            </div>
+        </div>
+    </section>
+
+    <script src="../js/perfil.js"></script>
 </body>
 </html>
