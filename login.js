@@ -1,25 +1,64 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const form = document.getElementById("formLogin");
-    const params = new URLSearchParams(window.location.search);
-    const errors = {
-        credenciais: "E-mail ou senha incorretos.",
-        campos: "Preencha o e-mail e a senha.",
-        banco: "Não foi possível acessar o banco de dados."
-    };
-    const error = params.get("erro");
-    if (error && errors[error]) alert(errors[error]);
+    const formulario = document.getElementById("formLogin");
+    const mensagem = new URLSearchParams(window.location.search);
 
-    form?.addEventListener("submit", event => {
-        const email = document.getElementById("email").value.trim();
+    if (mensagem.get("cadastro") === "sucesso") {
+        alert("Cadastro realizado. Faça login para continuar.");
+    }
+
+    formulario?.addEventListener("submit", async (evento) => {
+        evento.preventDefault();
+        const identificador = document.getElementById("email").value.trim().toLowerCase();
         const senha = document.getElementById("senha").value;
-        if (!email || !senha) {
-            event.preventDefault();
-            alert("Preencha o e-mail e a senha.");
+
+        if (!identificador || !senha) {
+            alert("Preencha o usuário/e-mail e a senha.");
             return;
         }
-        if (senha.length < 6) {
-            event.preventDefault();
-            alert("A senha deve ter pelo menos 6 caracteres.");
+
+        // Conta administrativa de demonstração. Não protege dados reais.
+        if (identificador === "admin" && senha === "admin") {
+            sessionStorage.setItem("usuarioLogado", JSON.stringify({
+                nome: "Administrador",
+                email: "admin",
+                tipo: "admin"
+            }));
+            window.location.href = "pages/dashboard.html";
+            return;
+        }
+
+        const usuarios = window.TIEAuth.lerUsuarios();
+        const usuario = usuarios.find(conta => conta.email?.toLowerCase() === identificador);
+        if (!usuario) {
+            alert("E-mail ou senha incorretos. Se ainda não tem conta, faça seu cadastro.");
+            return;
+        }
+
+        try {
+            let senhaValida = await window.TIEAuth.conferirSenha(senha, usuario);
+
+            // Migra a senha de um cadastro antigo salvo pelo protótipo anterior.
+            if (!senhaValida && !usuario.senhaHash && usuario.senha === senha) {
+                const credencial = await window.TIEAuth.criarCredencial(senha);
+                delete usuario.senha;
+                Object.assign(usuario, credencial);
+                window.TIEAuth.salvarUsuarios(usuarios);
+                senhaValida = true;
+            }
+
+            if (!senhaValida) {
+                alert("E-mail ou senha incorretos.");
+                return;
+            }
+
+            sessionStorage.setItem("usuarioLogado", JSON.stringify({
+                nome: usuario.nome,
+                email: usuario.email,
+                tipo: "cliente"
+            }));
+            window.location.href = "produtos.html";
+        } catch (erro) {
+            alert(erro.message || "Não foi possível validar o login neste navegador.");
         }
     });
 });

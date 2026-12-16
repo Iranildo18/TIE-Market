@@ -26,13 +26,13 @@
             <h1>Entrar</h1>
             <p class="slogan">Conectando você ao que há de melhor.</p>
 
-            <form id="formLogin" action="validar_login.php" method="POST">
-                <label for="email">E-mail</label>
+            <form id="formLogin" method="post">
+                <label for="email">E-mail ou usuário</label>
                 <input
-                    type="email"
+                    type="text"
                     id="email"
                     name="email"
-                    placeholder="Digite seu e-mail"
+                    placeholder="Digite seu e-mail ou admin"
                     autocomplete="username"
                     required
                 >
@@ -58,6 +58,7 @@
         </section>
     </main>
 
+    <script src="js/auth.js"></script>
     <script src="login.js"></script>
 </body>
 </html>

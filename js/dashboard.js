@@ -1,16 +1,22 @@
-document.addEventListener("DOMContentLoaded", async () => {
-    const resposta = await fetch("../verificar_sessao.php", {
-        credentials: "same-origin"
-    }).catch(() => null);
-    const sessao = resposta?.ok ? await resposta.json().catch(() => null) : null;
-
-    if (!sessao?.autenticado || sessao.tipo !== "admin") {
+document.addEventListener("DOMContentLoaded", () => {
+    const botaoSair = document.getElementById("btnSair");
+    botaoSair?.addEventListener("click", (evento) => {
+        evento.preventDefault();
         sessionStorage.removeItem("usuarioLogado");
+        window.location.replace("../login.html");
+    });
+
+    let usuario = null;
+    try {
+        usuario = JSON.parse(sessionStorage.getItem("usuarioLogado") || "null");
+    } catch {
+        usuario = null;
+    }
+
+    if (usuario?.tipo !== "admin") {
         window.location.replace("../login.html");
         return;
     }
-
-    sessionStorage.setItem("usuarioLogado", JSON.stringify(sessao));
 
     const dadosDemonstracao = {
         totalVendas: 38.89,
