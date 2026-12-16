@@ -3,151 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard TIE-Market</title>
+    <title>Dashboard TIE Market</title>
+
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="css/dashboard.css">
-
 </head>
+
 <body>
-<header>
-    <div class="container navbar">
-
-        <div class="logo-area">
-               <img src="../img/tie-market-logo-com-slogan.png"
+    <header>
+        <div class="container navbar">
+            <div class="logo-area">
+                <img
+                    src="../img/tie-market-logo-com-slogan.png"
                     alt="Logo TIE Market"
-                    class="logo">
+                    class="logo"
+                >
 
-            <div class="logo-texto">
-                <h1>TIE Market</h1>
-                <p class="slogan">
-                    Conectando você ao que há de melhor.
-                </p>
+                <div class="logo-texto">
+                    <h1>TIE Market</h1>
+                    <p class="slogan">
+                        Conectando você ao que há de melhor.
+                    </p>
+                </div>
             </div>
+
+            <ul class="nav-links">
+                <li><a href="../login.html" id="btnSair">Sair</a></li>
+
+            </ul>
         </div>
+    </header>
 
-        <ul class="nav-links">
-            <li><a href="../produtos.html">Produtos</a></li>
-            <li><a href="../categorias.html">Categorias</a></li>
-            <li><a href="../promocoes.html">Promoções</a></li>
-            <li><a href="dashboard.html">Dashboard</a></li>
-        </ul>
+    <section class="hero">
+        <div class="container">
+            <h1>Dashboard Gerencial</h1>
+            <p>Acompanhe os indicadores e resultados do TIE Market.</p>
+            <p id="ultimaAtualizacao" aria-live="polite"></p>
+        </div>
+    </section>
 
-    </div>
-       
-</header>
-<section class="hero">
-    <div class="container">
-        <h1>Dashboard Gerencial</h1>
-
-        <p>
-            Acompanhe os indicadores e resultados do TIE Market.
-        </p>
-        <p id="ultimaAtualizacao"></p>
-    </div>
-</section>
-    <main class="container">
-
+    <main>
         <section class="section">
-    <div class="container">
+            <div class="container">
+                <div class="product-grid">
+                    <article class="product-card">
+                        <div class="product-info">
+                            <h2>Total de Vendas</h2>
+                            <p class="product-price" id="totalVendas">—</p>
+                        </div>
+                    </article>
 
-        <div class="product-grid">
+                    <article class="product-card">
+                        <div class="product-info">
+                            <h2>Pedidos Realizados</h2>
+                            <p class="product-price" id="totalPedidos">—</p>
+                        </div>
+                    </article>
 
-            <div class="product-card">
-    <div class="product-info">
-        <h3>Total de Vendas</h3>
-       <p class="product-price" id="totalVendas"></p>
-    </div>
-</div>
+                    <article class="product-card">
+                        <div class="product-info">
+                            <h2>Clientes Cadastrados</h2>
+                            <p class="product-price" id="totalClientes">—</p>
+                        </div>
+                    </article>
 
-<div class="product-card">
-    <div class="product-info">
-        <h3>Pedidos Realizados</h3>
-        <p class="product-price" id="totalPedidos"></p>
-    </div>
-</div>
+                    <article class="product-card">
+                        <div class="product-info">
+                            <h2>Produto Mais Vendido</h2>
+                            <p class="product-price" id="produtoDestaque">—</p>
+                        </div>
+                    </article>
 
-<div class="product-card">
-    <div class="product-info">
-        <h3>Clientes Cadastrados</h3>
-        <p class="product-price" id="totalClientes"></p>
-    </div>
-</div>
+                    <article class="product-card">
+                        <div class="product-info">
+                            <h2>Total de Produtos</h2>
+                            <p class="product-price" id="totalProdutos">—</p>
+                        </div>
+                    </article>
 
-<div class="product-card">
-    <div class="product-info">
-        <h3>Produto Mais Vendido</h3>
-        <p class="product-price" id="produtoDestaque"></p>
-
-    </div>
-</div>
-<div class="product-card">
-    <div class="product-info">
-        <h3>Total de Produtos</h3>
-        <p class="product-price" id="totalProdutos"></p>
-    </div>
-</div>
-
-<div class="product-card">
-    <div class="product-info">
-        <h3>Categorias</h3>
-        <p class="product-price" id="totalCategorias"></p>
-    </div>
-</div>
-        </div> <!-- fecha product-grid -->
-
-    </div> <!-- fecha container -->
-
-</section> <!-- fecha section -->
-
-        <section class="tabela-area">
-            <h2>Produtos em Destaque</h2>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Produto</th>
-                        <th>Categoria</th>
-                        <th>Vendas</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td>Coca-Cola 2L</td>
-                        <td>Bebidas</td>
-                        <td>120</td>
-                    </tr>
-
-                    <tr>
-                        <td>Arroz 5kg</td>
-                        <td>Alimentos</td>
-                        <td>95</td>
-                    </tr>
-
-                    <tr>
-                        <td>Leite</td>
-                        <td>Laticínios</td>
-                        <td>80</td>
-                    </tr>
-
-                    <tr>
-                        <td>Shampoo</td>
-                        <td>Higiene</td>
-                        <td>60</td>
-                    </tr>
-                </tbody>
-            </table>
+                    <article class="product-card">
+                        <div class="product-info">
+                            <h2>Categorias</h2>
+                            <p class="product-price" id="totalCategorias">—</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
         </section>
 
-    
+        <section class="tabela-area">
+            <div class="container">
+                <h2>Produtos em Destaque</h2>
 
-</main>
+                <div class="tabela-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Produto</th>
+                                <th scope="col">Categoria</th>
+                                <th scope="col">Unidades vendidas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaProdutosDestaque">
+                            <!-- Preenchido pelo dashboard.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
 
-<footer>
-    <div class="container">
-        <p>&copy; 2026 TIE Market. Todos os direitos reservados.</p>
-    </div>
-</footer>
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 TIE Market. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
     <script src="../js/dashboard.js"></script>
 </body>
 </html>

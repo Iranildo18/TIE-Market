@@ -13,25 +13,29 @@ function obterUsuarios() {
     try {
         const usuarios = JSON.parse(localStorage.getItem("usuarios") || "[]");
 
-        if (Array.isArray(usuarios)) {
+        if (Array.isArray(usuarios) && usuarios.length > 0) {
             return usuarios;
         }
     } catch {
-        // Se os dados estiverem inválidos, inicia uma lista vazia.
+        // Continua para tentar recuperar uma conta antiga.
     }
 
-    // Migra a conta salva pelo cadastro antigo como cliente.
+    // Compatibilidade com contas salvas pelo cadastro antigo.
     try {
         const usuarioAntigo = JSON.parse(localStorage.getItem("usuario"));
 
         if (usuarioAntigo) {
-            const usuarios = [{ ...usuarioAntigo, tipo: "cliente" }];
+            const usuarios = [{
+                ...usuarioAntigo,
+                tipo: usuarioAntigo.tipo || "cliente"
+            }];
+
             localStorage.setItem("usuarios", JSON.stringify(usuarios));
             localStorage.removeItem("usuario");
             return usuarios;
         }
     } catch {
-        // Ignora dados antigos inválidos.
+        // Dados antigos inválidos não impedem o login administrador.
     }
 
     return [];
@@ -42,11 +46,36 @@ const formulario = document.getElementById("formLogin");
 formulario.addEventListener("submit", event => {
     event.preventDefault();
 
-    const email = document.getElementById("email").value.trim().toLowerCase();
+    const usuarioDigitado = document
+        .getElementById("email")
+        .value
+        .trim()
+        .toLowerCase();
+
     const senha = document.getElementById("senha").value;
 
-    if (!email || !senha) {
+    if (!usuarioDigitado || !senha) {
         mostrarToast("Preencha todos os campos.");
+        return;
+    }
+
+    // Acesso de demonstração do administrador.
+    if (usuarioDigitado === "admin" && senha === "admin") {
+        sessionStorage.setItem(
+            "usuarioLogado",
+            JSON.stringify({
+                nome: "Administrador",
+                email: "admin",
+                tipo: "admin"
+            })
+        );
+
+        mostrarToast("Acesso administrativo autorizado.");
+
+        setTimeout(() => {
+            window.location.href = "pages/dashboard.html";
+        }, 800);
+
         return;
     }
 
@@ -55,8 +84,9 @@ formulario.addEventListener("submit", event => {
         return;
     }
 
-    const usuario = obterUsuarios().find(
-        conta => conta.email === email && conta.senha === senha
+    const usuario = obterUsuarios().find(conta =>
+        conta.email.toLowerCase() === usuarioDigitado &&
+        conta.senha === senha
     );
 
     if (!usuario) {
@@ -64,12 +94,14 @@ formulario.addEventListener("submit", event => {
         return;
     }
 
-    // Guarda somente os dados necessários para identificar a sessão.
-    sessionStorage.setItem("usuarioLogado", JSON.stringify({
-        nome: usuario.nome,
-        email: usuario.email,
-        tipo: usuario.tipo || "cliente"
-    }));
+    sessionStorage.setItem(
+        "usuarioLogado",
+        JSON.stringify({
+            nome: usuario.nome,
+            email: usuario.email,
+            tipo: usuario.tipo || "cliente"
+        })
+    );
 
     mostrarToast("Login realizado com sucesso!");
 
@@ -79,5 +111,5 @@ formulario.addEventListener("submit", event => {
         } else {
             window.location.href = "produtos.html";
         }
-    }, 1000);
+    }, 800);
 });
