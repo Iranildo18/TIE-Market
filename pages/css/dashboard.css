@@ -2,6 +2,12 @@
     margin-top: 20px;
 }
 
+.dashboard-note{
+    margin-top: 12px;
+    font-size: 0.95rem !important;
+    opacity: 0.9;
+}
+
 .tabela-area h2{
     margin-bottom: 20px;
     color: var(--azul-marinho);

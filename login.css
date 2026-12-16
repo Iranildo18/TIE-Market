@@ -212,3 +212,14 @@ body {
 #toast.mostrar{
     opacity:1;
 }
+
+.login #mensagemLogin {
+    margin: 0 0 12px;
+    padding: 11px 14px;
+    border-left: 4px solid var(--turquesa-escuro);
+    border-radius: 6px;
+    background: #e8fbfa;
+    color: var(--azul-marinho);
+    font-size: 15px;
+    text-align: left;
+}

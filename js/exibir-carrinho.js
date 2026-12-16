@@ -1,183 +1,140 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const botaoLimpar = document.getElementById("limpar-carrinho");
+    const lista = document.getElementById("lista-carrinho");
+    const totalElemento = document.getElementById("total-carrinho");
 
-    const botaoLimpar =
-    document.getElementById(
-        "limpar-carrinho"
-    );
+    if (!lista || !totalElemento) return;
 
-    const lista =
-        document.getElementById("lista-carrinho");
+    const moeda = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
 
-    const totalElemento =
-        document.getElementById("total-carrinho");
+    function lerCarrinho() {
+        try {
+            const dados = JSON.parse(localStorage.getItem("carrinho") || "[]");
+            if (!Array.isArray(dados)) {
+                localStorage.removeItem("carrinho");
+                return [];
+            }
 
-    let carrinho =
-        JSON.parse(
-            localStorage.getItem("carrinho")
-        ) || [];
-
-    if (carrinho.length === 0) {
-
-        lista.innerHTML = `
-            <p>
-                Seu carrinho está vazio.
-            </p>
-        `;
-
-        return;
+            return dados
+                .filter(produto =>
+                    produto &&
+                    typeof produto.nome === "string" &&
+                    produto.nome.trim() !== "" &&
+                    Number.isFinite(Number(produto.preco))
+                )
+                .map(produto => ({
+                    nome: produto.nome,
+                    preco: Number(produto.preco)
+                }));
+        } catch {
+            localStorage.removeItem("carrinho");
+            return [];
+        }
     }
 
-    let total = 0;
+    let carrinho = lerCarrinho();
 
-    const produtosAgrupados = {};
+    function renderizarCarrinho() {
+        lista.replaceChildren();
+        const agrupados = new Map();
 
-    carrinho.forEach(produto => {
-
-        if (!produtosAgrupados[produto.nome]) {
-
-            produtosAgrupados[produto.nome] = {
+        carrinho.forEach(produto => {
+            const atual = agrupados.get(produto.nome) || {
                 preco: produto.preco,
                 quantidade: 0
             };
-
-        }
-
-        produtosAgrupados[produto.nome]
-            .quantidade++;
-
-
-            if(botaoLimpar){
-
-    botaoLimpar.addEventListener(
-        "click",
-        () => {
-
-            localStorage.removeItem(
-                    "carrinho"
-                );
-
-                location.reload();
-
-        }
-    );
-
-}
-
-    });
-
-    Object.entries(produtosAgrupados)
-    .forEach(([nome, dados]) => {
-
-        const subtotal =
-            dados.preco *
-            dados.quantidade;
-
-        total += subtotal;
-
-        lista.innerHTML += `
-            <div class="item-carrinho">
-
-                <h3>${nome}</h3>
-
-                <div class="controle-quantidade">
-
-    <button
-        class="button button-secondary"
-        onclick="diminuirQuantidade('${nome}')">
-
-        ➖
-
-    </button>
-
-    <span class="quantidade">
-
-        ${dados.quantidade}
-
-    </span>
-
-    <button
-        class="button button-primary"
-        onclick="aumentarQuantidade('${nome}')">
-
-        ➕
-
-    </button>
-
-</div>
-
-                <p>
-                    Valor Unitário:
-                    R$ ${dados.preco.toFixed(2)}
-                </p>
-
-                <p>
-                    Subtotal:
-                    R$ ${subtotal.toFixed(2)}
-                </p>
-
-            </div>
-        `;
-
-    });
-
-    totalElemento.textContent =
-        "R$ " + total.toFixed(2);
-
-});
-
-function aumentarQuantidade(nome){
-
-    let carrinho =
-        JSON.parse(
-            localStorage.getItem("carrinho")
-        ) || [];
-
-    const produto =
-        carrinho.find(
-            item => item.nome === nome
-        );
-
-    if(produto){
-
-        carrinho.push({
-            nome: produto.nome,
-            preco: produto.preco
+            atual.quantidade += 1;
+            agrupados.set(produto.nome, atual);
         });
 
+        if (agrupados.size === 0) {
+            const vazio = document.createElement("p");
+            vazio.textContent = "Seu carrinho está vazio.";
+            lista.appendChild(vazio);
+        }
+
+        let total = 0;
+        agrupados.forEach((dados, nome) => {
+            const subtotal = dados.preco * dados.quantidade;
+            total += subtotal;
+
+            const item = document.createElement("div");
+            item.className = "item-carrinho";
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = nome;
+            item.appendChild(titulo);
+
+            const controles = document.createElement("div");
+            controles.className = "controle-quantidade";
+
+            const diminuir = document.createElement("button");
+            diminuir.type = "button";
+            diminuir.className = "button button-secondary";
+            diminuir.dataset.acao = "diminuir";
+            diminuir.dataset.nome = nome;
+            diminuir.setAttribute("aria-label", `Diminuir ${nome}`);
+            diminuir.textContent = "➖";
+
+            const quantidade = document.createElement("span");
+            quantidade.className = "quantidade";
+            quantidade.textContent = dados.quantidade;
+
+            const aumentar = document.createElement("button");
+            aumentar.type = "button";
+            aumentar.className = "button button-primary";
+            aumentar.dataset.acao = "aumentar";
+            aumentar.dataset.nome = nome;
+            aumentar.setAttribute("aria-label", `Aumentar ${nome}`);
+            aumentar.textContent = "➕";
+
+            controles.append(diminuir, quantidade, aumentar);
+            item.appendChild(controles);
+
+            const precoUnitario = document.createElement("p");
+            precoUnitario.textContent = `Valor Unitário: ${moeda.format(dados.preco)}`;
+            item.appendChild(precoUnitario);
+
+            const precoSubtotal = document.createElement("p");
+            precoSubtotal.textContent = `Subtotal: ${moeda.format(subtotal)}`;
+            item.appendChild(precoSubtotal);
+
+            lista.appendChild(item);
+        });
+
+        totalElemento.textContent = moeda.format(total);
+        if (botaoLimpar) botaoLimpar.disabled = carrinho.length === 0;
     }
 
-    localStorage.setItem(
-        "carrinho",
-        JSON.stringify(carrinho)
-    );
-
-    location.reload();
-
-}
-
-function diminuirQuantidade(nome){
-
-    let carrinho =
-        JSON.parse(
-            localStorage.getItem("carrinho")
-        ) || [];
-
-    const indice =
-        carrinho.findIndex(
-            item => item.nome === nome
-        );
-
-    if(indice !== -1){
-
-        carrinho.splice(indice, 1);
-
+    if (botaoLimpar) {
+        botaoLimpar.addEventListener("click", () => {
+            carrinho = [];
+            localStorage.removeItem("carrinho");
+            renderizarCarrinho();
+        });
     }
 
-    localStorage.setItem(
-        "carrinho",
-        JSON.stringify(carrinho)
-    );
+    lista.addEventListener("click", evento => {
+        const botao = evento.target.closest("button[data-acao]");
+        if (!botao || !lista.contains(botao)) return;
 
-    location.reload();
+        const indice = carrinho.findIndex(produto => produto.nome === botao.dataset.nome);
+        if (indice === -1) return;
 
-}
+        if (botao.dataset.acao === "aumentar") {
+            carrinho.push({ ...carrinho[indice] });
+        } else if (botao.dataset.acao === "diminuir") {
+            carrinho.splice(indice, 1);
+        } else {
+            return;
+        }
+
+        localStorage.setItem("carrinho", JSON.stringify(carrinho));
+        renderizarCarrinho();
+    });
+
+    renderizarCarrinho();
+});

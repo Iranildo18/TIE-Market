@@ -1,10 +1,22 @@
 document.addEventListener("DOMContentLoaded", () => {
     const formulario = document.getElementById("formLogin");
+    const elementoMensagem = document.getElementById("mensagemLogin");
     const mensagem = new URLSearchParams(window.location.search);
 
+    const mostrarMensagem = texto => {
+        elementoMensagem.textContent = texto;
+        elementoMensagem.hidden = false;
+    };
+
     if (mensagem.get("cadastro") === "sucesso") {
-        alert("Cadastro realizado. Faça login para continuar.");
+        mostrarMensagem("Cadastro realizado. Faça login para continuar.");
+        window.history.replaceState({}, document.title, window.location.pathname);
     }
+
+    formulario?.addEventListener("input", () => {
+        elementoMensagem.hidden = true;
+        elementoMensagem.textContent = "";
+    });
 
     formulario?.addEventListener("submit", async (evento) => {
         evento.preventDefault();
@@ -12,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const senha = document.getElementById("senha").value;
 
         if (!identificador || !senha) {
-            alert("Preencha o usuário/e-mail e a senha.");
+            mostrarMensagem("Preencha o usuário/e-mail e a senha.");
             return;
         }
 
@@ -30,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const usuarios = window.TIEAuth.lerUsuarios();
         const usuario = usuarios.find(conta => conta.email?.toLowerCase() === identificador);
         if (!usuario) {
-            alert("E-mail ou senha incorretos. Se ainda não tem conta, faça seu cadastro.");
+            mostrarMensagem("E-mail ou senha incorretos. Se ainda não tem conta, faça seu cadastro.");
             return;
         }
 
@@ -47,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             if (!senhaValida) {
-                alert("E-mail ou senha incorretos.");
+                mostrarMensagem("E-mail ou senha incorretos.");
                 return;
             }
 
@@ -58,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }));
             window.location.href = "produtos.html";
         } catch (erro) {
-            alert(erro.message || "Não foi possível validar o login neste navegador.");
+            mostrarMensagem(erro.message || "Não foi possível validar o login neste navegador.");
         }
     });
 });

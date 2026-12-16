@@ -76,5 +76,26 @@ select{
     min-width:220px;
 }
 
+.mensagem-confirmacao{
+    margin-top: 18px;
+    padding: 11px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.mensagem-confirmacao--erro{
+    color: #8f241b;
+    background: #fff0ee;
+    border-color: #e7aaa4;
+}
+
+.mensagem-confirmacao--sucesso{
+    color: #176b3a;
+    background: #eaf8ef;
+    border-color: #a9d9b7;
+}
+
 
 

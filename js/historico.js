@@ -1,45 +1,44 @@
-window.onload = function() {
-
-    const pedidos = [
-
-        {
-            numero: "#001",
-            data: "20/11/2026",
-            total: "R$ 150,00",
-            status: "Entregue"
-        },
-
-        {
-            numero: "#002",
-            data: "22/11/2026",
-            total: "R$ 89,90",
-            status: "Em transporte"
-        },
-
-        {
-            numero: "#003",
-            data: "24/11/2026",
-            total: "R$ 45,50",
-            status: "Processando"
-        }
-
-    ];
-
+document.addEventListener("DOMContentLoaded", () => {
     const tabela = document.getElementById("historicoBody");
+    let usuario = null;
+    try {
+        usuario = JSON.parse(sessionStorage.getItem("usuarioLogado") || "null");
+    } catch {
+        usuario = null;
+    }
 
-    pedidos.forEach(pedido => {
+    let pedidos = [];
+    if (usuario?.email) {
+        const chave = `pedidosTemporarios_${encodeURIComponent(usuario.email.toLowerCase())}`;
+        try {
+            pedidos = JSON.parse(localStorage.getItem(chave) || "[]");
+            if (!Array.isArray(pedidos)) pedidos = [];
+        } catch {
+            pedidos = [];
+        }
+    }
 
+    if (pedidos.length === 0) {
+        const linhaVazia = document.createElement("tr");
+        const celulaVazia = document.createElement("td");
+        celulaVazia.colSpan = 5;
+        celulaVazia.textContent = usuario?.email
+            ? "Você ainda não tem compras registradas neste navegador."
+            : "Entre na sua conta para consultar suas compras.";
+        linhaVazia.appendChild(celulaVazia);
+        tabela.appendChild(linhaVazia);
+        return;
+    }
+
+    const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    pedidos.slice().reverse().forEach(pedido => {
         const linha = document.createElement("tr");
-
-        linha.innerHTML = `
-            <td>${pedido.numero}</td>
-            <td>${pedido.data}</td>
-            <td>${pedido.total}</td>
-            <td>${pedido.status}</td>
-        `;
-
+        const itens = (pedido.itens || []).map(item => `${item.nome} (${item.quantidade}x)`).join(", ");
+        [pedido.numero, pedido.data, itens, moeda.format(Number(pedido.total) || 0), pedido.status].forEach(valor => {
+            const celula = document.createElement("td");
+            celula.textContent = valor;
+            linha.appendChild(celula);
+        });
         tabela.appendChild(linha);
-
     });
-
-};
+});

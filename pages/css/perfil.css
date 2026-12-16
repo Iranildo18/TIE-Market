@@ -73,3 +73,9 @@
     background: #eaf8ef;
     border-color: #a9d9b7;
 }
+
+.mensagem-perfil--erro {
+    color: #8f241b;
+    background: #fff0ee;
+    border-color: #e7aaa4;
+}

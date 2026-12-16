@@ -1,6 +1,19 @@
 document.addEventListener("DOMContentLoaded", () => {
     const formulario = document.getElementById("formCadastro");
+    const mensagem = document.getElementById("mensagemCadastro");
     if (!formulario) return;
+
+    const mostrarMensagem = texto => {
+        mensagem.textContent = texto;
+        mensagem.hidden = false;
+    };
+
+    const limparMensagem = () => {
+        mensagem.textContent = "";
+        mensagem.hidden = true;
+    };
+
+    formulario.addEventListener("input", limparMensagem);
 
     formulario.addEventListener("submit", async (evento) => {
         evento.preventDefault();
@@ -15,23 +28,23 @@ document.addEventListener("DOMContentLoaded", () => {
         const confirmarSenha = document.getElementById("confirmarSenha").value;
 
         if (!nome || !email || !telefone || !cpf || !nascimento || !endereco || !senha || !confirmarSenha) {
-            alert("Preencha todos os campos obrigatórios.");
+            mostrarMensagem("Preencha todos os campos obrigatórios.");
             return;
         }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            alert("Digite um e-mail válido.");
+            mostrarMensagem("Digite um e-mail válido.");
             return;
         }
         if (cpf.length !== 11) {
-            alert("Informe um CPF com 11 números.");
+            mostrarMensagem("Informe um CPF com 11 números.");
             return;
         }
         if (senha.length < 6) {
-            alert("A senha deve ter pelo menos 6 caracteres.");
+            mostrarMensagem("A senha deve ter pelo menos 6 caracteres.");
             return;
         }
         if (senha !== confirmarSenha) {
-            alert("As senhas não são iguais.");
+            mostrarMensagem("As senhas não são iguais.");
             return;
         }
 
@@ -41,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
         const emailExistente = usuarios.some(usuario => usuario.email?.toLowerCase() === email);
         if (cpfExistente || emailExistente) {
-            alert("Este e-mail ou CPF já está cadastrado neste navegador.");
+            mostrarMensagem("Este e-mail ou CPF já está cadastrado neste navegador.");
             return;
         }
 
@@ -62,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
             window.TIEAuth.salvarUsuarios(usuarios);
             window.location.href = "login.html?cadastro=sucesso";
         } catch (erro) {
-            alert(erro.message || "Não foi possível salvar o cadastro neste navegador.");
+            mostrarMensagem(erro.message || "Não foi possível salvar o cadastro neste navegador.");
             botao.disabled = false;
         }
     });

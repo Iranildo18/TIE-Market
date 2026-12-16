@@ -1,11 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const botaoSair = document.getElementById("btnSair");
-    botaoSair?.addEventListener("click", (evento) => {
-        evento.preventDefault();
-        sessionStorage.removeItem("usuarioLogado");
-        window.location.replace("../login.html");
-    });
-
+document.addEventListener("DOMContentLoaded", async () => {
     let usuario = null;
     try {
         usuario = JSON.parse(sessionStorage.getItem("usuarioLogado") || "null");
@@ -18,20 +11,29 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    const dadosDemonstracao = {
-        totalVendas: 38.89,
-        totalPedidos: 1,
-        totalClientes: 1,
-        produtoDestaque: "Coca-Cola 2L",
-        totalProdutos: 30,
-        totalCategorias: 6,
-        produtosDestaque: [
-            { produto: "Coca-Cola 2L", categoria: "Bebidas", unidades: 120 },
-            { produto: "Arroz 5kg", categoria: "Alimentos", unidades: 95 },
-            { produto: "Leite", categoria: "Laticínios", unidades: 80 },
-            { produto: "Shampoo", categoria: "Higiene", unidades: 60 }
-        ]
-    };
+    const catalogo = await carregarCatalogo();
+    const pedidos = carregarPedidosTemporarios();
+    const usuarios = carregarUsuarios();
+
+    const produtosVendidos = new Map();
+    pedidos.forEach(pedido => {
+        (pedido.itens || []).forEach(item => {
+            const nome = String(item.nome || "Produto");
+            const atual = produtosVendidos.get(nome) || {
+                produto: nome,
+                categoria: catalogo.categoriasPorProduto.get(nome) || "Outros",
+                unidades: 0
+            };
+            atual.unidades += Math.max(0, Number(item.quantidade) || 0);
+            produtosVendidos.set(nome, atual);
+        });
+    });
+
+    const destaques = Array.from(produtosVendidos.values())
+        .sort((a, b) => b.unidades - a.unidades)
+        .slice(0, 5);
+    const totalVendas = pedidos.reduce((soma, pedido) => soma + (Number(pedido.total) || 0), 0);
+    const produtoDestaque = destaques[0]?.produto || "Sem vendas";
 
     const formatoMoeda = new Intl.NumberFormat("pt-BR", {
         style: "currency",
@@ -39,22 +41,22 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.getElementById("totalVendas").textContent =
-        formatoMoeda.format(dadosDemonstracao.totalVendas);
+        formatoMoeda.format(totalVendas);
 
     document.getElementById("totalPedidos").textContent =
-        dadosDemonstracao.totalPedidos;
+        pedidos.length;
 
     document.getElementById("totalClientes").textContent =
-        dadosDemonstracao.totalClientes;
+        usuarios.length;
 
     document.getElementById("produtoDestaque").textContent =
-        dadosDemonstracao.produtoDestaque;
+        produtoDestaque;
 
     document.getElementById("totalProdutos").textContent =
-        dadosDemonstracao.totalProdutos;
+        catalogo.totalProdutos;
 
     document.getElementById("totalCategorias").textContent =
-        dadosDemonstracao.totalCategorias;
+        catalogo.totalCategorias;
 
     document.getElementById("ultimaAtualizacao").textContent =
         "Última atualização: " +
@@ -63,7 +65,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const corpoTabela =
         document.getElementById("tabelaProdutosDestaque");
 
-    dadosDemonstracao.produtosDestaque.forEach(item => {
+    if (destaques.length === 0) {
+        const linha = document.createElement("tr");
+        const celula = document.createElement("td");
+        celula.colSpan = 3;
+        celula.textContent = "Ainda não há compras registradas neste navegador.";
+        linha.appendChild(celula);
+        corpoTabela.appendChild(linha);
+    }
+
+    destaques.forEach(item => {
         const linha = document.createElement("tr");
 
         [item.produto, item.categoria, item.unidades].forEach(valor => {
@@ -75,3 +86,61 @@ document.addEventListener("DOMContentLoaded", () => {
         corpoTabela.appendChild(linha);
     });
 });
+
+function carregarPedidosTemporarios() {
+    const pedidos = [];
+    Object.keys(localStorage)
+        .filter(chave => chave.startsWith("pedidosTemporarios_"))
+        .forEach(chave => {
+            try {
+                const lista = JSON.parse(localStorage.getItem(chave) || "[]");
+                if (Array.isArray(lista)) pedidos.push(...lista);
+            } catch {
+                localStorage.removeItem(chave);
+            }
+        });
+    return pedidos;
+}
+
+function carregarUsuarios() {
+    try {
+        const usuarios = JSON.parse(localStorage.getItem("usuarios") || "[]");
+        if (Array.isArray(usuarios)) return usuarios;
+    } catch {
+        localStorage.removeItem("usuarios");
+    }
+    try {
+        const usuario = JSON.parse(localStorage.getItem("usuario") || "null");
+        return usuario ? [usuario] : [];
+    } catch {
+        return [];
+    }
+}
+
+async function carregarCatalogo() {
+    try {
+        const resposta = await fetch("../produtos.html");
+        if (!resposta.ok) throw new Error("Não foi possível carregar o catálogo.");
+        const documento = new DOMParser().parseFromString(await resposta.text(), "text/html");
+        const cartoes = Array.from(documento.querySelectorAll(".product-card[data-categoria]"));
+        const categoriasPorProduto = new Map();
+        const categorias = new Set();
+
+        cartoes.forEach(cartao => {
+            const nome = cartao.querySelector("h3")?.textContent.trim();
+            const categoria = cartao.dataset.categoria;
+            if (nome && categoria) {
+                categoriasPorProduto.set(nome, categoria.charAt(0).toUpperCase() + categoria.slice(1));
+                categorias.add(categoria);
+            }
+        });
+
+        return {
+            totalProdutos: cartoes.length,
+            totalCategorias: categorias.size,
+            categoriasPorProduto
+        };
+    } catch {
+        return { totalProdutos: 0, totalCategorias: 0, categoriasPorProduto: new Map() };
+    }
+}
