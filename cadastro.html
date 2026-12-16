@@ -1,62 +1,82 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Cadastro - Tie Market</title>
 
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="cadastro.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cadastro.css">
 </head>
+
 <body class="cadastro-page">
+
     <header class="cabecalho">
-    <div class="identidade">
-        <img src="img/logo.jpeg" alt="Logo TIE Market">
-        <h1 class="logo">TIE Market</h1>
-    </div>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="login.html">Login</a>
-        <a href="cadastro.html">Cadastro</a>
-    </nav>
-</header>
+        <div class="identidade">
+            <img src="img/logo.jpeg" alt="Logo TIE Market">
+            <h1 class="logo">TIE Market</h1>
+        </div>
 
-<main>
-    <section class="cadastro">
-        <h2>Cadastre-se</h2>
-        <p>Preencha os campos para criar sua conta.</p>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="cadastro.html">Cadastro</a>
+        </nav>
 
-        <form id="formCadastro">
+    </header>
 
-    <label for="nome">Nome completo</label>
-    <input type="text" id="nome" name="nome"
-    placeholder="Digite seu nome completo">
+    <main>
 
-    <label for="email">E-mail</label>
-    <input type="email" id="email" name="email"
-    placeholder="Digite seu e-mail">
+        <section class="cadastro">
 
-    <label for="telefone">Telefone</label>
-    <input type="tel" id="telefone" name="telefone"
-    placeholder="Digite seu telefone">
+            <h2>Cadastre-se</h2>
+            <p>Preencha os campos para criar sua conta.</p>
 
-    <label for="senha">Senha</label>
-<input type="password" id="senha" name="senha"
-placeholder="Crie uma senha">
+            <form id="formCadastro" action="salvar_cadastro.php" method="POST">
 
-<label for="confirmarSenha">Confirmar senha</label>
-<input type="password" id="confirmarSenha" name="confirmarSenha"
-placeholder="Digite a senha novamente">
+                <label for="nome">Nome completo</label>
+                <input type="text" id="nome" name="nome"
+                    placeholder="Digite seu nome completo" required>
 
-<button type="submit">Cadastrar</button>
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email"
+                    placeholder="Digite seu e-mail" required>
 
-</form>
-    </section>
-</main>
+                <label for="telefone">Telefone</label>
+                <input type="tel" id="telefone" name="telefone"
+                    placeholder="Digite seu telefone" required>
 
-<div id="toast"></div>
+                <label for="cpf">CPF</label>
+                <input type="text" id="cpf" name="cpf" inputmode="numeric"
+                    placeholder="Digite seu CPF" required>
 
-<script src="cadastro.js"></script>
+                <label for="data_nascimento">Data de nascimento</label>
+                <input type="date" id="data_nascimento" name="data_nascimento" required>
+
+                <label for="endereco">Endereço</label>
+                <input type="text" id="endereco" name="endereco"
+                    placeholder="Rua, número e bairro" required>
+
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha"
+                    placeholder="Crie uma senha" required>
+
+                <label for="confirmarSenha">Confirmar senha</label>
+                <input type="password" id="confirmarSenha" name="confirmarSenha"
+                    placeholder="Digite a senha novamente" required>
+
+                <button type="submit">Cadastrar</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="cadastro.js"></script>
+
 </body>
 </html>

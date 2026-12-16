@@ -1,115 +1,25 @@
-function mostrarToast(mensagem) {
-    const toast = document.getElementById("toast");
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("formLogin");
+    const params = new URLSearchParams(window.location.search);
+    const errors = {
+        credenciais: "E-mail ou senha incorretos.",
+        campos: "Preencha o e-mail e a senha.",
+        banco: "Não foi possível acessar o banco de dados."
+    };
+    const error = params.get("erro");
+    if (error && errors[error]) alert(errors[error]);
 
-    toast.textContent = mensagem;
-    toast.classList.add("mostrar");
-
-    setTimeout(() => {
-        toast.classList.remove("mostrar");
-    }, 3000);
-}
-
-function obterUsuarios() {
-    try {
-        const usuarios = JSON.parse(localStorage.getItem("usuarios") || "[]");
-
-        if (Array.isArray(usuarios) && usuarios.length > 0) {
-            return usuarios;
+    form?.addEventListener("submit", event => {
+        const email = document.getElementById("email").value.trim();
+        const senha = document.getElementById("senha").value;
+        if (!email || !senha) {
+            event.preventDefault();
+            alert("Preencha o e-mail e a senha.");
+            return;
         }
-    } catch {
-        // Continua para tentar recuperar uma conta antiga.
-    }
-
-    // Compatibilidade com contas salvas pelo cadastro antigo.
-    try {
-        const usuarioAntigo = JSON.parse(localStorage.getItem("usuario"));
-
-        if (usuarioAntigo) {
-            const usuarios = [{
-                ...usuarioAntigo,
-                tipo: usuarioAntigo.tipo || "cliente"
-            }];
-
-            localStorage.setItem("usuarios", JSON.stringify(usuarios));
-            localStorage.removeItem("usuario");
-            return usuarios;
+        if (senha.length < 6) {
+            event.preventDefault();
+            alert("A senha deve ter pelo menos 6 caracteres.");
         }
-    } catch {
-        // Dados antigos inválidos não impedem o login administrador.
-    }
-
-    return [];
-}
-
-const formulario = document.getElementById("formLogin");
-
-formulario.addEventListener("submit", event => {
-    event.preventDefault();
-
-    const usuarioDigitado = document
-        .getElementById("email")
-        .value
-        .trim()
-        .toLowerCase();
-
-    const senha = document.getElementById("senha").value;
-
-    if (!usuarioDigitado || !senha) {
-        mostrarToast("Preencha todos os campos.");
-        return;
-    }
-
-    // Acesso de demonstração do administrador.
-    if (usuarioDigitado === "admin" && senha === "admin") {
-        sessionStorage.setItem(
-            "usuarioLogado",
-            JSON.stringify({
-                nome: "Administrador",
-                email: "admin",
-                tipo: "admin"
-            })
-        );
-
-        mostrarToast("Acesso administrativo autorizado.");
-
-        setTimeout(() => {
-            window.location.href = "pages/dashboard.html";
-        }, 800);
-
-        return;
-    }
-
-    if (senha.length < 6) {
-        mostrarToast("A senha deve ter pelo menos 6 caracteres.");
-        return;
-    }
-
-    const usuario = obterUsuarios().find(conta =>
-        conta.email.toLowerCase() === usuarioDigitado &&
-        conta.senha === senha
-    );
-
-    if (!usuario) {
-        mostrarToast("E-mail ou senha incorretos.");
-        return;
-    }
-
-    sessionStorage.setItem(
-        "usuarioLogado",
-        JSON.stringify({
-            nome: usuario.nome,
-            email: usuario.email,
-            tipo: usuario.tipo || "cliente"
-        })
-    );
-
-    mostrarToast("Login realizado com sucesso!");
-
-    setTimeout(() => {
-        if (usuario.tipo === "admin") {
-            window.location.href = "pages/dashboard.html";
-        } else {
-            window.location.href = "produtos.html";
-        }
-    }, 800);
+    });
 });

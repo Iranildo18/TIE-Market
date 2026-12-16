@@ -1,78 +1,63 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Login - TIE Market</title>
-
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="login.css">
 </head>
-
 <body>
     <header class="cabecalho">
+        <div class="identidade">
+            <img src="img/logo.jpeg" alt="Logo TIE Market">
+            <h1 class="logo">TIE Market</h1>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="cadastro.html">Cadastro</a>
+        </nav>
+    </header>
 
-    <div class="identidade">
-        <img src="img/logo.jpeg" alt="Logo TIE Market">
-    </div>
+    <main>
+        <section class="login">
+            <img src="img/logo.jpeg" alt="Logo TIE Market" class="logo-login">
+            <h1>Entrar</h1>
+            <p class="slogan">Conectando você ao que há de melhor.</p>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="login.html">Login</a>
-        <a href="cadastro.html">Cadastro</a>
-    </nav>
+            <form id="formLogin" action="validar_login.php" method="POST">
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Digite seu e-mail"
+                    autocomplete="username"
+                    required
+                >
 
-</header>
+                <label for="senha">Senha</label>
+                <input
+                    type="password"
+                    id="senha"
+                    name="senha"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required
+                >
 
-    <!-- Formulário de login -->
-   
-<section class="login">
+                <button type="submit">Entrar</button>
+            </form>
 
-    <img src="img/logo.jpeg" alt="Logo TIE Market" class="logo-login">
+            <p class="cadastro-link">
+                Ainda não tem conta?
+                <a href="cadastro.html">Cadastre-se</a>
+            </p>
+            <a href="index.html" class="voltar">Voltar para Home</a>
+        </section>
+    </main>
 
-    <h1>Entrar</h1>
-
-    <p class="slogan">
-        Conectando você ao que há de melhor.
-    </p>
-
-    <form id="formLogin">
-
-        <label for="email">E-mail ou usuário</label>
-        <input
-            type="text"
-            id="email"
-            placeholder="Digite seu e-mail ou usuário"
-            autocomplete="username"
-            required
-        >
-
-        <label for="senha">Senha</label>
-        <input type="password" id="senha"
-               placeholder="Digite sua senha" required>
-
-        <button type="submit">Entrar</button>
-
-    </form>
-
-    <p class="cadastro-link">
-        Ainda não tem conta?
-        <a href="cadastro.html">Cadastre-se</a>
-    </p>
-
-    <a href="index.html" class="voltar">
-        Voltar para Home
-    </a>
-
-</section>
-
-<div id="toast"></div>
-
-<script src="login.js"></script>
+    <script src="login.js"></script>
 </body>
-
 </html>
-
