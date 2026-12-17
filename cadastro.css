@@ -129,3 +129,40 @@ body.cadastro-page {
 #toast.mostrar{
     opacity:1;
 }
+
+@media (max-width: 768px) {
+    .cadastro-page .cabecalho {
+        width: 100%;
+    }
+
+    .cadastro-page .identidade {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .cadastro-page .identidade img {
+        width: clamp(78px, 24vw, 140px);
+    }
+
+    .cadastro-page .cabecalho nav {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .cadastro-page .identidade {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cadastro-page .identidade .logo {
+        font-size: 1.8rem;
+    }
+
+    #toast {
+        left: 12px;
+        right: 12px;
+        top: 12px;
+        text-align: center;
+    }
+}

@@ -507,76 +507,186 @@ footer p {
     flex-direction:column;
     text-align:center;
 }
-
-.banner-app img{
-    width:100%;
-    max-width:250px;
-    height:auto;
-
-    border-radius:20px;
-
-    box-shadow:
-    0 15px 35px rgba(0,0,0,.25);
 }
 
-.banner-conteudo{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
+/* Regras adicionais para telas pequenas */
+html {
+    overflow-x: clip;
 }
 
-    /* Cabeçalho em telas menores */
+body {
+    min-width: 320px;
+}
+
+img {
+    max-width: 100%;
+}
+
+.cabecalho {
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.identidade {
+    min-width: 0;
+    gap: clamp(10px, 3vw, 25px);
+}
+
+.identidade img {
+    width: clamp(86px, 18vw, 180px);
+    flex: 0 1 auto;
+}
+
+.identidade .logo {
+    font-size: clamp(1.45rem, 5vw, 2.3rem);
+    overflow-wrap: anywhere;
+}
+
+.cabecalho nav {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
     .cabecalho {
+        width: 100%;
+        padding: 16px 14px;
         flex-direction: column;
-        gap: 18px;
-
-        padding: 20px;
     }
 
-    /* Menu no celular */
-    nav {
-        gap: 18px;
-        flex-wrap: wrap;
+    .identidade {
         justify-content: center;
     }
 
-    nav a {
-        font-size: 14px;
+    .cabecalho nav {
+        width: 100%;
+        gap: 12px 20px;
     }
 
-    /* Banner no celular */
     .banner {
-        min-height: 350px;
+        flex-direction: column;
+        text-align: center;
+        min-height: 0;
+        padding: 44px 7%;
+        gap: 28px;
+    }
 
-        padding: 45px 7%;
+    .banner-conteudo {
+        max-width: 100%;
     }
 
     .banner h2 {
-        font-size: 34px;
+        max-width: 100%;
+        font-size: clamp(2rem, 8vw, 2.6rem);
+        overflow-wrap: anywhere;
     }
 
     .banner p {
-        font-size: 15px;
+        max-width: 100%;
     }
 
-    /* Título dos produtos */
-    .produtos h2 {
-        font-size: 27px;
+    .banner-app {
+        position: static;
+        width: 100%;
+        gap: 18px;
+    }
+
+    .app-info {
+        position: static;
+        width: 100%;
         text-align: center;
     }
 
-    /* Cards no celular */
+    .app-info h3 {
+        font-size: 1.6rem;
+    }
+
+    .banner-app img {
+        width: min(100%, 320px);
+        max-width: 100%;
+        border-radius: 16px;
+    }
+
+    .produtos,
+    .empresa {
+        padding: 40px 5%;
+    }
+
+    .produtos h2 {
+        font-size: clamp(1.5rem, 6vw, 1.9rem);
+        text-align: center;
+    }
+
+    .lista-produtos {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+        justify-items: center;
+        gap: clamp(12px, 2.5vw, 18px);
+    }
+
     .produto {
         width: 100%;
-        max-width: 320px;
+        max-width: 340px;
+        min-height: 0;
+        padding: clamp(14px, 2.5vw, 20px);
     }
 
-    /* Formulários no celular */
+    .produto img {
+        height: clamp(145px, 24vw, 185px);
+        margin-bottom: 14px;
+    }
+
+    .produto h3 {
+        font-size: clamp(1rem, 2.4vw, 1.2rem);
+        line-height: 1.3;
+    }
+
     .login,
     .cadastro {
-        padding: 22px 18px;
+        width: min(100% - 28px, 560px);
+    }
+}
+
+@media (max-width: 420px) {
+    .identidade {
+        flex-direction: column;
+        text-align: center;
     }
 
+    .identidade img {
+        width: min(42vw, 140px);
+    }
+
+    .banner {
+        padding: 36px 20px;
+    }
+
+    .lista-produtos {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .produto {
+        max-width: 280px;
+        padding: 15px;
+    }
+
+    .produto img {
+        height: 145px;
+        margin-bottom: 12px;
+    }
+
+    .login,
+    .cadastro {
+        padding: 22px 16px;
+    }
+
+    #toast {
+        left: 12px;
+        right: 12px;
+        top: 12px;
+        text-align: center;
+    }
 }
 
 
